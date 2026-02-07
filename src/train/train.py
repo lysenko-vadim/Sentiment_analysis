@@ -6,13 +6,8 @@ from sklearn.metrics import accuracy_score
 import joblib
 from datetime import datetime
 from config import Raw_path, Output_path, Model_registry
-from src.data_prep import prepare_data, BagOfWords, TFIDF
+from src.data_prep import prepare_data, BagOfWords, TFIDF, XY_split
 
-
-def XY_split(df, target=""): # split X and Y based on the target variable
-    X = df.drop([target], axis=1)
-    Y = df[target]
-    return X, Y
 
 
 def save_results(model_name: str, vectorizer_name: str, normalization: str, vectorizer, acc, model):
@@ -75,7 +70,7 @@ def train(normalization: str, vectorizer_name: str, model_name: str):   # main t
     X_test = X_test.iloc[:, 0].values
 
     print(f"Started vectorization using {vectorizer_name}")
-    if vectorizer_name == "Bag_of_words":
+    if vectorizer_name == "BOW":
         X_train, X_test, vectorizer = BagOfWords(X_train, X_test)
 
     elif vectorizer_name == "TF-IDF":
@@ -109,9 +104,9 @@ if __name__ == "__main__":
 
     parser.add_argument(
         "--vectorizer",
-        help = "What vectorizer to use. Possible option: 'Bag_of_words', 'TF-IDF'",
+        help = "What vectorizer to use. Possible option: 'BOW', 'TF-IDF'",
         type = str,
-        choices = ["Bag_of_words", "TF-IDF"],
+        choices = ["BOW", "TF-IDF"],
         default = "TF-IDF"
     )
 

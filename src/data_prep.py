@@ -99,3 +99,10 @@ def BagOfWords(train, test): # vectorize using bagofwords method
     train = vectorizer.fit_transform(train)
     test = vectorizer.transform(test)
     return train, test, vectorizer
+# ---------------------------------------------------------------------------------------------------------
+
+# ----------------------------------------Utility functions------------------------------------------------
+def XY_split(df, target=""): # split X and Y based on the target variable
+    X = df.drop([target], axis=1)
+    Y = df[target]
+    return X, Y

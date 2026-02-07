@@ -4,16 +4,9 @@ import os
 from datetime import datetime
 import argparse
 from sklearn.metrics import accuracy_score
-
 from config import Output_path, Raw_path
-from src.data_prep import prepare_data
+from src.data_prep import prepare_data, XY_split
 
-
-
-def XY_split(df, target=""): # split X and Y based on the target variable
-    X = df.drop([target], axis=1)
-    Y = df[target]
-    return X, Y
 
 
 def save_results(model_name: str, vectorizer_name: str, normalization: str, acc, predictions):
@@ -94,9 +87,9 @@ if __name__ == "__main__":
 
     parser.add_argument(
         "--vectorizer",
-        help = "What vectorizer to use. Possible option: 'Bag_of_words', 'TF-IDF'",
+        help = "What vectorizer to use. Possible option: 'BOW', 'TF-IDF'",
         type = str,
-        choices = ["Bag_of_words", "TF-IDF"],
+        choices = ["BOW", "TF-IDF"],
         default = "TF-IDF"
     )
 
