@@ -105,7 +105,7 @@ if __name__ == "__main__":
         help = "What model shall be used. Possbiel options: 'Baseline', 'LReg', 'NB', 'SVM'",
         type = str,
         choices = ["Baseline", "LReg", "NB", "SVM"],
-        default = "LReg"
+        default = "SVM"
     )
     args = parser.parse_args()
 
