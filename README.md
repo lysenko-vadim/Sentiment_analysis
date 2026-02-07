@@ -75,7 +75,8 @@ The model can be used to:
 # MLE part
 
 ## Project structure:
-`
+```text
+
 epam_final_project/
 │
 ├── Data/                   # Raw data (generated, not committed)
@@ -97,7 +98,7 @@ epam_final_project/
 │       └── Dockerfile       # Dockerfile for inference
 │
 └── README.md
-`
+
 
 ---
 
