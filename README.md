@@ -1,14 +1,14 @@
 # epam_final_project
 Binary sentiment classification of movie reviews
 
-# DS part
+## DS part
 # Problem
 The task is binary sentiment classification of movie reviews (positive/negative). The goal is to achieve at least 85% accuracy.
 
 # Explarotary data analysis
 
 Dataset contains 50000
--
+
 Reviews vary significantly in length
 
 
@@ -60,6 +60,7 @@ Sipport decision-making in product development
 -requirements.txt
 
 -src/  # Folder containing all the main scripts
+
 	--data_loader.py  # Script for downloading the datasets and saving them locally
 
 	--data_prep.py  # Utility file containig all the functions for data preprocessing (including vectorization)
@@ -89,7 +90,7 @@ Run training using Docker:
 docker run -v "%cd%/Output:/app/Output" -v "%cd%/Data:/app/Data" sentiment_train
 
 This will create Data folder with all the raw data, create and train the model, save the models, vectorizer and metrics to the Output folder.
-
+-
 Built docker image also supports this parameters:
 
 --model - possible options: ["Baseline", "LReg", "NB", "SVM"]. Default: "SVM"
@@ -112,8 +113,7 @@ Run training using Docker:
 docker run -v "%cd%/Output:/app/Output" -v "%cd%/Data:/app/Data" sentiment_inference
 
 This will load inference data from Data folder, load the model and vectorizer specified and save the metrics and predictions to the Output folder.
-
-
+-
 Built docker image also supports this parameters:
 
 --model - possible options: ["Baseline", "LReg", "NB", "SVM"]. Default: "SVM"
@@ -125,9 +125,9 @@ Built docker image also supports this parameters:
 
 # Outputs
 
-Output/models contains all the trained models created when running train.py (or Docker image). The models are saved as "{MODEL_NAME}_{VECTORIZER}_{NORMALIZATION}.pkl".
+Output/models contains all the trained models created when running train.py (or Docker image). The models are saved as "{MODEL_NAME}-{VECTORIZER}-{NORMALIZATION}.pkl".
 
-Output/predictions contains all the csv files created when running run_inference.py (or Docker image). The predictionso are saved as "inference_predictions_{MODEL_NAME}_{VECTORIZER}_{NORMALIZATION}.csv".
+Output/predictions contains all the csv files created when running run_inference.py (or Docker image). The predictionso are saved as "inference_predictions-{MODEL_NAME}-{VECTORIZER}-{NORMALIZATION}.csv".
 
 Output/vectorizers contains all the trained vectorizers created when running train.py (or Docker imiage).
 
