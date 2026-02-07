@@ -1,0 +1,12 @@
+__pycache__/
+*.pyc
+Data/
+Output/
+
+# Also adding weights and csv just in case, shouldn't be necessary
+*.pth
+*.pkl
+*.joblib
+*.csv
+
+*.bat
