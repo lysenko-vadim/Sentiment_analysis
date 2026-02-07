@@ -75,7 +75,7 @@ The model can be used to:
 # MLE part
 
 ## Project structure:
-```text
+`
 epam_final_project/
 │
 ├── Data/                   # Raw data (generated, not committed)
@@ -97,8 +97,9 @@ epam_final_project/
 │       └── Dockerfile       # Dockerfile for inference
 │
 └── README.md
+`
 
-'''text
+---
 
 ## Training with Docker
 
@@ -106,12 +107,12 @@ All the commands must be ran in the project root directory (e.g. /epam_final_pro
 
 **Build image:**
 
-docker build -t sentiment_train -f src/train/Dockerfile .
+`docker build -t sentiment_train -f src/train/Dockerfile .`
 
 
 **Run training using Docker:**
 
-docker run -v "%cd%/Output:/app/Output" -v "%cd%/Data:/app/Data" sentiment_train
+`docker run -v "%cd%/Output:/app/Output" -v "%cd%/Data:/app/Data" sentiment_train`
 
 This will create Data folder with all the raw data, create and train the model, save the models, vectorizer and metrics to the Output folder.
 
@@ -131,12 +132,12 @@ All the commands must be ran in the project root directory (e.g. /epam_final_pro
 
 **Build image:**
 
-docker build -t sentiment_inference -f src/inference/Dockerfile .
+`docker build -t sentiment_inference -f src/inference/Dockerfile .`
 
 
 **Run training using Docker:**
 
-docker run -v "%cd%/Output:/app/Output" -v "%cd%/Data:/app/Data" sentiment_inference
+`docker run -v "%cd%/Output:/app/Output" -v "%cd%/Data:/app/Data" sentiment_inference`
 
 This will load inference data from Data folder, load the model and vectorizer specified and save the metrics and predictions to the Output folder.
 
