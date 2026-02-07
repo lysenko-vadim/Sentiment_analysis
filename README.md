@@ -97,7 +97,8 @@ epam_final_project/
 │       └── Dockerfile       # Dockerfile for inference
 │
 └── README.md
-'''
+
+'''text
 
 ## Training with Docker
 
