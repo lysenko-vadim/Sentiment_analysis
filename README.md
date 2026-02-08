@@ -11,7 +11,7 @@ The goal is to achieve **at least 85% accuracy** on the inference dataset.
 ---
 
 ## Exploratory Data Analysis (EDA)
-- Dataset contains **50,000 movie reviews**
+- Dataset contains **50,000 movie reviews** - 40,000 in train dataset and 10,000 in inference dataset
 - Reviews vary significantly in length
 - Target variable is balanced (positive / negative)
 
@@ -78,26 +78,28 @@ The model can be used to:
 ```text
 
 epam_final_project/
-│
-├── Data/                   # Raw data (generated, not committed)
-├── Output/                 # Models, metrics, predictions (generated)
-│
-├── config.py               # Global configuration variables
-├── requirements.txt
-│
-├── src/
-│   ├── data_loader.py      # Downloads datasets and saves them locally
-│   ├── data_prep.py        # Text preprocessing and vectorization utilities
-│   │
-│   ├── train/
-│   │   ├── train.py        # Training script
-│   │   └── Dockerfile      # Dockerfile for training
-│   │
-│   └── inference/
-│       ├── run_inference.py # Inference script
-│       └── Dockerfile       # Dockerfile for inference
-│
-└── README.md
+|
+|-- Data/                   # Raw data (generated, not committed)
+|-- Output/                 # Models, metrics, predictions (generated)
+|-- Notebooks/
+|   |-- Notebook.ipynb      # *For reviewers* a notebook containing some of the project's code, reasoning behind most decisions and conclusions
+|
+|-- config.py               # Global configuration variables
+|-- requirements.txt
+|
+|-- src/
+|   |-- data_loader.py      # Downloads datasets and saves them locally
+|   |-- data_prep.py        # Text preprocessing and vectorization utilities
+|   |
+|   |-- train/
+|   |   |-- train.py        # Training script
+|   |   |-- Dockerfile      # Dockerfile for training
+|   |
+|   |-- inference/
+|       |-- run_inference.py # Inference script
+|       |-- Dockerfile       # Dockerfile for inference
+|
+|-- README.md
 ```
 
 ---
