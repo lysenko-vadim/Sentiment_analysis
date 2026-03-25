@@ -1,4 +1,4 @@
-# EPAM Final Project
+# Sentiment analysis
 Binary sentiment classification of movie reviews (positive / negative)
 
 ---
